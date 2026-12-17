@@ -1,0 +1,810 @@
+12/17/2026
+
+This is the day ChatGPT taught me all the basics. The message below is the conpacted version of the lessons it taught me
+
+# Creating Minecraft Shader Packs: A Beginner's Guide
+
+A step-by-step introduction to Minecraft shader development, GLSL, lighting, shadows, textures, and the rendering pipeline.
+
+This guide is designed for people who have little or no previous experience with shader programming. It starts with installing the required software and gradually introduces the concepts needed to create a functioning Minecraft shader pack.
+
+No previous GLSL experience is required.
+
+# Table of Contents
+
+1. Introduction
+2. Required Software
+3. Installing Minecraft and Iris
+4. Installing Visual Studio Code
+5. Creating Your Project
+6. Understanding GLSL
+7. Understanding RGB Colors
+8. Understanding Coordinates and Vectors
+9. Understanding Surface Normals
+10. Understanding Lighting
+11. Understanding Shadows
+12. Understanding Textures
+13. Modifying Colors
+14. Understanding Minecraft's Rendering Pipeline
+15. Understanding Shader Passes
+16. Understanding Framebuffers
+17. Important Things to Know Before Development
+18. What Comes Next?
+
+---
+
+# 1. Introduction
+
+Minecraft shaders are programs that modify how the game renders its graphics.
+
+They can improve or completely change the appearance of:
+
+- Lighting
+- Shadows
+- Water
+- Clouds
+- Skies
+- Fog
+- Vegetation
+- Reflections
+- Weather
+- Materials
+- Color grading
+
+Most Minecraft shader packs are written using GLSL, which stands for OpenGL Shading Language.
+
+GLSL allows developers to write programs that run as part of the graphics rendering process.
+
+Creating a shader pack requires understanding both programming and basic computer graphics concepts.
+
+This guide teaches those concepts before moving into actual Minecraft shader development.
+
+**Important:** This guide focuses on Minecraft Java Edition. Minecraft Bedrock Edition uses a different rendering and shader system.
+
+---
+
+# 2. Required Software
+
+Before writing shader code, several programs are needed.
+
+### Minecraft Java Edition
+
+A working installation of Minecraft Java Edition is required.
+
+The Minecraft version matters because shader loaders and shader packs have version compatibility requirements.
+
+It is recommended to use a version supported by the current Iris installer.
+
+### Iris Shaders
+
+Iris is a Minecraft mod that allows the game to load shader packs.
+
+It provides the rendering infrastructure needed to use compatible shaders.
+
+### Sodium
+
+Sodium is a Minecraft optimization mod that improves rendering performance.
+
+The Iris installer includes Sodium, so installing them together is the easiest approach for beginners.
+
+### Visual Studio Code
+
+Visual Studio Code is a code editor used to write and organize shader programs.
+
+It supports GLSL through extensions that provide syntax highlighting and other helpful editing features.
+
+### GLSL Language Support
+
+A GLSL extension makes shader code easier to read by highlighting different parts of the programming language.
+
+In Visual Studio Code:
+
+1. Open the Extensions panel.
+2. Search for `Shader languages support for VS Code`.
+3. Install a suitable GLSL syntax-highlighting extension.
+
+---
+
+# 3. Installing Minecraft and Iris
+
+## Step 1: Install Minecraft Java Edition
+
+Install Minecraft Java Edition through the official Minecraft Launcher.
+
+Make sure the game launches successfully before continuing.
+
+## Step 2: Download Iris
+
+Visit the official Iris website and open its download page.
+
+Download the Iris Installer for your operating system.
+
+The installer provides an option to install Iris and Sodium together.
+
+## Step 3: Run the Installer
+
+1. Open the downloaded installer.
+2. Select the Minecraft version you want to use.
+3. Choose the installation option.
+4. Complete the installation.
+
+The installer should create a Minecraft profile that uses Iris.
+
+## Step 4: Launch Minecraft
+
+Open the Minecraft Launcher.
+
+Find the newly created Iris profile and launch it.
+
+Once Minecraft opens, check that Iris is working.
+
+Depending on the version, shader settings can usually be accessed through:
+
+`Options → Video Settings → Shader Packs`
+
+The exact menu layout may vary.
+
+At this point, Minecraft is prepared to load compatible shader packs.
+
+---
+
+# 4. Installing Visual Studio Code
+
+## Step 1: Download VS Code
+
+Visit the official Visual Studio Code download page.
+
+Select the installer for your operating system.
+
+For most Windows users, the Windows x64 User Installer is appropriate.
+
+## Step 2: Install VS Code
+
+1. Open the downloaded installer.
+2. Accept the license agreement.
+3. Follow the installation instructions.
+4. Finish the installation.
+5. Open Visual Studio Code.
+
+## Step 3: Install GLSL Syntax Highlighting
+
+1. Open Visual Studio Code.
+2. Select the Extensions icon.
+3. Search for `Shader languages support for VS Code`.
+4. Install the extension.
+
+This makes GLSL code easier to read and understand.
+
+---
+
+# 5. Creating Your Project
+
+Before writing code, create a folder for the shader project.
+
+The folder can have any name.
+
+For this guide, the placeholder name will be:
+
+`MyShaderPack`
+
+Create the following structure:
+
+```text
+MyShaderPack/
+│
+├── shaders/
+│
+├── textures/
+│
+├── config/
+│
+├── references/
+│
+├── documentation/
+│
+└── practice_shader.fsh
+```
+
+### Folder explanations
+
+**shaders/**
+
+Contains the actual shader programs.
+
+**textures/**
+
+Contains custom images and texture assets used by the shader pack.
+
+**config/**
+
+Contains configuration files and adjustable settings.
+
+**references/**
+
+Stores visual references, research, and other useful materials.
+
+**documentation/**
+
+Stores notes and explanations about the development process.
+
+**practice_shader.fsh**
+
+A file used for introductory GLSL exercises.
+
+The exact folder structure of a functioning Iris shader pack will be established later. This is an initial learning workspace, not yet a complete shader pack.
+
+## Opening the Project
+
+1. Open Visual Studio Code.
+2. Select File.
+3. Select Open Folder.
+4. Find the `MyShaderPack` folder.
+5. Open it.
+
+The project should now appear in the VS Code Explorer panel.
+
+---
+
+# 6. Understanding GLSL
+
+GLSL stands for OpenGL Shading Language.
+
+It is a programming language designed for graphics processing.
+
+Shaders use GLSL to calculate things such as colors, lighting, surface appearance, and other visual effects.
+
+Start by creating a file named:
+
+`practice_shader.fsh`
+
+Paste the following code:
+
+```glsl
+#version 330 core
+
+out vec4 FragColor;
+
+void main()
+{
+    vec3 color = vec3(0.2, 0.7, 0.3);
+
+    FragColor = vec4(color, 1.0);
+}
+```
+
+Let's break it down.
+
+### #version
+
+```glsl
+#version 330 core
+```
+
+Specifies which GLSL language version the program uses.
+
+### Output Variable
+
+```glsl
+out vec4 FragColor;
+```
+
+Defines an output that stores the color produced by the fragment shader.
+
+### Main Function
+
+```glsl
+void main()
+{
+    
+}
+```
+
+The main function contains the instructions executed by the shader.
+
+### Color Variable
+
+```glsl
+vec3 color = vec3(0.2, 0.7, 0.3);
+```
+
+Creates a vector containing three values.
+
+In this example, those values represent red, green, and blue.
+
+### Final Output
+
+```glsl
+FragColor = vec4(color, 1.0);
+```
+
+Creates a four-component color using the RGB values and an alpha value of 1.0.
+
+This is a general GLSL exercise. It is not yet a functioning Minecraft shader program.
+
+---
+
+# 7. Understanding RGB Colors
+
+Computer graphics commonly represent colors using three primary channels:
+
+- Red
+- Green
+- Blue
+
+Each channel is commonly represented using a decimal value between 0.0 and 1.0.
+
+Examples:
+
+### Red
+
+```glsl
+vec3 color = vec3(1.0, 0.0, 0.0);
+```
+
+### Green
+
+```glsl
+vec3 color = vec3(0.0, 1.0, 0.0);
+```
+
+### Blue
+
+```glsl
+vec3 color = vec3(0.0, 0.0, 1.0);
+```
+
+### White
+
+```glsl
+vec3 color = vec3(1.0, 1.0, 1.0);
+```
+
+### Black
+
+```glsl
+vec3 color = vec3(0.0, 0.0, 0.0);
+```
+
+Combining different values creates different colors.
+
+For example:
+
+```glsl
+vec3 color = vec3(0.8, 0.4, 0.2);
+```
+
+Understanding RGB is important because shader programming frequently involves calculating and modifying colors.
+
+---
+
+# 8. Understanding Coordinates and Vectors
+
+Graphics programs need to understand where objects and surfaces exist in space.
+
+Three-dimensional coordinates use three axes:
+
+- X: Horizontal direction.
+- Y: Vertical direction.
+- Z: Depth.
+
+A position can be represented using a `vec3`.
+
+For example:
+
+```glsl
+vec3 position = vec3(2.0, 5.0, 3.0);
+```
+
+This represents:
+
+- X = 2.0
+- Y = 5.0
+- Z = 3.0
+
+A vector is a collection of values that can represent positions, directions, or other mathematical information.
+
+Vectors are used throughout shader programming.
+
+They help calculate lighting, reflections, movement, distances, and many other effects.
+
+---
+
+# 9. Understanding Surface Normals
+
+A surface normal is a direction that points perpendicular to a surface.
+
+Normals help shaders determine how light interacts with different surfaces.
+
+For example:
+
+- A floor has a normal pointing upward.
+- A wall has a normal pointing outward.
+- A ceiling has a normal pointing downward.
+
+This information allows a shader to determine how directly a surface faces a light source.
+
+Normals are especially important for realistic lighting calculations.
+
+---
+
+# 10. Understanding Lighting
+
+Lighting is one of the most important parts of shader development.
+
+Two foundational lighting concepts are direct lighting and ambient lighting.
+
+## Direct Lighting
+
+Direct lighting comes directly from a light source.
+
+For example, sunlight reaching a Minecraft block.
+
+One common mathematical operation used to calculate directional lighting is the dot product.
+
+An introductory example:
+
+```glsl
+float lightAmount = max(dot(surfaceNormal, lightDirection), 0.0);
+```
+
+This compares the direction a surface faces with the direction of incoming light.
+
+When a surface faces the light more directly, it receives a greater lighting contribution.
+
+The `max()` function prevents negative values.
+
+## Ambient Lighting
+
+Ambient lighting represents a simplified contribution from surrounding environmental light.
+
+Without ambient lighting, surfaces that do not face the light source directly could become completely black.
+
+An introductory example:
+
+```glsl
+float ambientLight = 0.25;
+```
+
+This establishes a constant ambient lighting value.
+
+## Combining Lighting
+
+Direct and ambient lighting can be combined:
+
+```glsl
+float directLight = max(dot(surfaceNormal, lightDirection), 0.0);
+
+float ambientLight = 0.25;
+
+float totalLight = ambientLight + directLight;
+
+vec3 finalColor = baseColor * totalLight;
+```
+
+This demonstrates how different lighting contributions can influence a surface's final color.
+
+Real Minecraft lighting systems require more advanced calculations, but these concepts provide a foundation.
+
+---
+
+# 11. Understanding Shadows
+
+Shadows occur when an object blocks light from reaching another surface.
+
+One common real-time rendering technique is called shadow mapping.
+
+In simplified terms:
+
+1. The scene is examined from the light's perspective.
+2. Depth information is stored.
+3. The visible scene is compared against that information.
+4. The shader determines whether a surface is blocked from the light.
+
+A simplified conceptual example:
+
+```glsl
+float shadow = 1.0;
+
+if (surfaceDepth > shadowMapDepth)
+{
+    shadow = 0.0;
+}
+```
+
+The shadow value can influence lighting:
+
+```glsl
+float totalLight = ambientLight + directLight * shadow;
+```
+
+A shadow value of 1.0 represents unshadowed lighting, while 0.0 represents fully blocked direct lighting in this simplified example.
+
+Actual shadow mapping requires additional calculations, texture sampling, and depth comparisons.
+
+---
+
+# 12. Understanding Textures
+
+Textures are images applied to surfaces.
+
+Minecraft uses textures to give blocks, items, and other objects their appearance.
+
+GLSL can access textures using a sampler.
+
+For example:
+
+```glsl
+uniform sampler2D myTexture;
+
+vec4 pixelColor = texture(myTexture, vec2(0.5, 0.5));
+```
+
+### sampler2D
+
+Represents a two-dimensional texture.
+
+### UV Coordinates
+
+UV coordinates locate a position within a texture.
+
+They generally range from 0.0 to 1.0.
+
+For example:
+
+- (0.0, 0.0) represents one corner.
+- (1.0, 1.0) represents the opposite corner.
+- (0.5, 0.5) represents the center.
+
+### texture()
+
+The `texture()` function retrieves a texture value at a specified coordinate.
+
+### vec4
+
+Stores four values:
+
+- Red
+- Green
+- Blue
+- Alpha
+
+Texture sampling is important because shader programs frequently need to access information from Minecraft's existing textures and other rendering buffers.
+
+---
+
+# 13. Modifying Colors
+
+Shaders can modify colors after retrieving or calculating them.
+
+For example:
+
+```glsl
+vec3 originalColor = vec3(0.2, 0.7, 0.3);
+
+vec3 modifiedColor = originalColor * 1.5;
+```
+
+Multiplying a color by a number greater than 1.0 increases its brightness.
+
+Multiplying it by a number between 0.0 and 1.0 darkens it.
+
+A complete introductory example:
+
+```glsl
+#version 330 core
+
+out vec4 FragColor;
+
+void main()
+{
+    vec3 originalColor = vec3(0.2, 0.7, 0.3);
+
+    vec3 modifiedColor = originalColor * 1.5;
+
+    FragColor = vec4(modifiedColor, 1.0);
+}
+```
+
+One important detail is that color values can exceed 1.0 during calculations. They may be clamped or handled through later color-processing stages depending on the rendering pipeline.
+
+This becomes important when learning about exposure, tone mapping, and color grading.
+
+---
+
+# 14. Understanding Minecraft's Rendering Pipeline
+
+Minecraft does not create its final image in one operation.
+
+Rendering involves multiple stages that work together to produce the image displayed on the screen.
+
+A simplified rendering process looks like this:
+
+1. World geometry is prepared.
+2. Textures are applied.
+3. Lighting information is calculated.
+4. Shadows and other effects are incorporated.
+5. Additional visual processing is performed.
+6. The final image is displayed.
+
+Understanding this process is important because shader packs interact with different parts of the rendering pipeline.
+
+A shader developer needs to understand where information comes from and when it becomes available.
+
+---
+
+# 15. Understanding Shader Passes
+
+A shader pass is one stage of a rendering process.
+
+Different programs can handle different responsibilities.
+
+Examples include:
+
+| Rendering responsibility | Purpose |
+|---|---|
+| Terrain rendering | Handles terrain appearance |
+| Shadow rendering | Helps calculate shadows |
+| Lighting | Calculates lighting contributions |
+| Water rendering | Handles water appearance |
+| Composite processing | Combines rendering information |
+| Final processing | Produces the final displayed image |
+
+A Minecraft shader pack is generally made up of multiple programs that work together.
+
+It is not usually one enormous GLSL file.
+
+The exact program names, inputs, uniforms, and organization depend on the shader loader and its conventions.
+
+---
+
+# 16. Understanding Framebuffers
+
+A framebuffer is a place where the graphics system stores image information during rendering.
+
+This allows one shader program to produce an image that another program can access and modify.
+
+For example:
+
+1. Minecraft renders a scene.
+2. The rendered image is stored in a framebuffer.
+3. Another shader adjusts its brightness.
+4. Additional effects can be applied.
+5. The final image is displayed.
+
+This is an example of post-processing.
+
+Post-processing can be used for effects such as:
+
+- Color grading.
+- Bloom.
+- Exposure adjustments.
+- Vignette effects.
+- Certain atmospheric effects.
+
+The important idea is that some visual effects modify an already-rendered image instead of changing the underlying world geometry.
+
+---
+
+# 17. Important Things to Know Before Development
+
+The examples in this guide are introductory GLSL exercises.
+
+They teach general graphics programming concepts, but they are not complete Minecraft shader programs.
+
+For example:
+
+```glsl
+#version 330 core
+```
+
+is a general GLSL example.
+
+Iris shader packs have specific conventions, including:
+
+- Required folder structures.
+- Recognized shader program filenames.
+- Uniforms and input variables.
+- Preprocessor definitions.
+- Rendering pass requirements.
+
+A general GLSL program cannot simply be placed into a Minecraft shader pack and expected to work.
+
+Before writing the actual shader, the correct Iris-compatible structure must be established.
+
+It is also important to check the current Iris documentation because supported Minecraft versions and rendering conventions can change.
+
+## Keep Practice Code Separate
+
+It is helpful to keep educational GLSL exercises separate from the actual shader-pack files.
+
+For example:
+
+```text
+MyShaderPack/
+│
+├── shaders/
+│
+├── textures/
+│
+├── config/
+│
+├── documentation/
+│
+└── practice/
+    ├── colors.fsh
+    ├── vectors.fsh
+    ├── lighting.fsh
+    ├── shadows.fsh
+    └── textures.fsh
+```
+
+These practice files are for learning and experimentation.
+
+They should not be confused with the actual shader programs loaded by Iris.
+
+---
+
+# 18. What Comes Next?
+
+After understanding the foundational graphics concepts, the next stage is creating a functioning Minecraft shader pack.
+
+The development process should proceed gradually.
+
+### Stage 1: Create the Shader Pack Structure
+
+- Study Iris shader-pack conventions.
+- Create the required directories.
+- Create the required shader files.
+- Understand the purpose of each program.
+
+### Stage 2: Load the First Shader
+
+- Write the initial shader programs.
+- Load the pack through Iris.
+- Test it in Minecraft.
+- Fix any compilation errors.
+
+### Stage 3: Develop Basic Rendering
+
+- Understand Minecraft's rendering inputs.
+- Learn how shader programs access rendering information.
+- Implement basic color and lighting modifications.
+
+### Stage 4: Develop Individual Visual Systems
+
+Work on individual systems separately:
+
+- Lighting.
+- Shadows.
+- Water.
+- Clouds.
+- Sky.
+- Fog.
+- Vegetation.
+- Reflections.
+- Weather.
+- Materials.
+
+### Stage 5: Combine and Optimize
+
+- Combine the individual systems.
+- Improve visual consistency.
+- Test different environments.
+- Improve performance.
+- Fix compatibility problems.
+
+---
+
+# Final Advice
+
+Shader development involves both programming and mathematics.
+
+It can initially seem complicated because many different systems work together to create a single image.
+
+The best way to learn is to understand each concept before moving to the next.
+
+Do not simply copy large amounts of shader code without understanding what the code does.
+
+Experiment with small programs, make changes, observe the results, and gradually build more complicated systems.
+
+A strong understanding of GLSL and computer graphics will make developing a complete Minecraft shader pack much easier.
